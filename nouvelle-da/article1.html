@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ce que m'a appris la prospection terrain chez Verisure · Mathis Tallec</title>
+  <meta name="description" content="Octobre 2024, Finistère Sud : 100 portes par jour chez Verisure. Ce que la prospection terrain m'a appris sur le refus, et ce que j'en fais aujourd'hui en B2B.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234A22A8'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23F6F3EC' text-anchor='middle'%3EMT%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --violet: #4A22A8; --blanc-casse: #F6F3EC; --encre: #1C1230; --lilas: #BBA6F5;
+      --police: 'Sora', Arial, sans-serif; --rayon-bouton: 8px; --rayon-carte: 12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--blanc-casse); color: var(--encre); font-family: var(--police); font-size: 17px; line-height: 1.5; }
+    a { color: inherit; }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 8vw; background: var(--blanc-casse); border-bottom: 1px solid var(--violet);
+    }
+    .signature { font-size: 17px; color: var(--violet); text-decoration: none; }
+    .retour { font-size: 14px; text-decoration: none; }
+    .retour:hover { color: var(--violet); }
+    article { max-width: 720px; margin: 0 auto; padding: 136px 24px 80px; }
+    .tag { font-size: 14px; color: var(--violet); margin-bottom: 16px; }
+    h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; color: var(--violet); margin-bottom: 24px; }
+    h1 .t2 { color: var(--encre); }
+    .meta { font-size: 14px; padding-bottom: 32px; border-bottom: 1px solid var(--violet); margin-bottom: 40px; }
+    h2 { font-size: 24px; font-weight: 700; line-height: 1.15; color: var(--violet); margin: 56px 0 16px; }
+    p { margin-bottom: 24px; }
+    .lead { font-size: 20px; line-height: 1.45; }
+    strong { font-weight: 700; }
+    q { quotes: "« " " »"; }
+    ul { margin: 0 0 24px 24px; }
+    li { margin-bottom: 8px; }
+    .video { margin: 40px 0 48px; }
+    .video video { display: block; width: 100%; max-width: 420px; margin: 0 auto; border: 1px solid var(--violet); border-radius: var(--rayon-carte); background: var(--blanc-casse); }
+    .video figcaption { text-align: center; font-size: 14px; margin-top: 16px; }
+    .etapes { list-style: none; counter-reset: e; margin: 24px 0 32px; display: flex; flex-direction: column; gap: 16px; }
+    .etapes li { counter-increment: e; position: relative; margin: 0; padding: 24px 24px 24px 72px; border: 1px solid var(--violet); border-radius: var(--rayon-carte); }
+    .etapes li::before { content: counter(e); position: absolute; left: 24px; top: 20px; font-size: 24px; font-weight: 700; color: var(--violet); }
+    .etapes strong { color: var(--violet); }
+    .regle { background: var(--violet); color: var(--blanc-casse); border-radius: var(--rayon-carte); padding: 32px; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+    .ratios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0 32px; }
+    .ratios div { border-top: 1px solid var(--violet); padding-top: 8px; }
+    .ratio-num { display: block; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: var(--violet); line-height: 1.15; }
+    .ratio-label { font-size: 14px; }
+    .encadre { background: var(--lilas); color: var(--encre); border-radius: var(--rayon-carte); padding: 24px 32px; margin: 32px 0; }
+    .encadre p { margin: 0; }
+    article a:not(.btn) { color: var(--violet); }
+    .surligne { background: var(--lilas); padding: 0 4px; border-radius: 4px; }
+    .fin { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--violet); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: var(--rayon-bouton); background: var(--violet); color: var(--blanc-casse); font-weight: 700; font-size: 14px; text-decoration: none; }
+    @media (max-width: 640px) {
+      nav { padding: 16px 24px; }
+      article { padding-top: 112px; }
+      .ratios { grid-template-columns: 1fr; }
+      .etapes li { padding: 20px 20px 20px 56px; }
+      .etapes li::before { left: 20px; top: 17px; }
+      .regle { font-size: 20px; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="signature">Mathis</a>
+  <a href="index.html#blog" class="retour">← Retour au blog</a>
+</nav>
+<article>
+  <p class="tag">Prospection</p>
+  <h1>Ce que m'a appris <span class="t2">la prospection terrain chez Verisure.</span></h1>
+  <p class="meta">Mathis Tallec · 2025, mis à jour en décembre 2026 · 5 min de lecture</p>
+
+    <p>Octobre 2024. Premier vrai job. Finistère Sud. Une zone à couvrir, un objectif à atteindre, et des centaines de portes à frapper. Chez Verisure, la prospection ne se fait pas depuis un bureau, elle se fait sur le terrain, par tous les temps, du matin jusqu'au soir.</p>
+
+    <p>C'est dans ce contexte que j'ai appris ce que "ne jamais abandonner" veut vraiment dire. Pas dans un livre, pas dans une formation, en le vivant.</p>
+
+    <h2>100 portes par jour, c'est quoi concrètement ?</h2>
+    <p>Mon quotidien chez Verisure était rythmé en trois temps : prospection professionnelle le matin, mixte pro/résidentiel l'après-midi, résidentiel en soirée. Les journées sans rendez-vous ni installation, c'était facilement <strong>100 portes frappées dans la journée</strong>.</p>
+    <p>100 portes, ça veut dire 100 premières impressions à gérer, 100 accroches à adapter, 100 fois où tu dois être présent mentalement. Au bout de quelques semaines, tu développes des réflexes que personne ne peut t'enseigner en salle de formation.</p>
+
+    <h2>Juillet 2025 : le mois qui a tout changé</h2>
+    <p>Chez Verisure, il existe quatre mois dits "très importants" dans l'année : novembre, mars, juin et juillet. Ce sont les mois où les ventes explosent, où les équipes se surpassent, où les records se battent.</p>
+    <p>Mon juillet 2025, c'était du 8h à 20h. Des journées longues, intenses, mais avec un plaisir pris de A à Z. Des rendez-vous enchaînés, des installations mémorables, des anecdotes que je raconterai longtemps.</p>
+
+    <div class="encadre">
+      <p><strong>Ce mois-là : 11 ventes réalisées.</strong> L'objectif fixé pour un alternant était de 4. Celui d'un CDI expérimenté : 6. J'avais aussi battu mon record personnel de rendez-vous obtenus sur un seul mois.</p>
+    </div>
+
+    <p>Ce résultat n'est pas tombé du ciel. Il est la conséquence directe de tout ce que le terrain m'avait forgé depuis octobre.</p>
+
+    <h2>Le vrai apprentissage : gérer le refus</h2>
+    <p>C'était mon tout premier vrai job. Et le premier enseignement du terrain, c'est brutal : <strong>la majorité des gens vont dire non.</strong> Non à la porte, non au téléphone, non sans explication, non avec agressivité parfois.</p>
+    <p>Au début, chaque refus pèse. Tu te remets en question, tu doutes de ton approche, tu doutes de toi. Puis progressivement, quelque chose se passe. Tu commences à dissocier le refus de toi-même. Le "non" devient de l'information, pas un jugement.</p>
+    <ul>
+      <li>Ce prospect n'est pas intéressé <strong>maintenant</strong>, pas forcément jamais.</li>
+      <li>Ce refus dit quelque chose sur mon accroche, pas sur ma valeur.</li>
+      <li>Le prochain "oui" est statistiquement plus proche après chaque "non".</li>
+    </ul>
+
+    <h2>Ce que j'applique aujourd'hui en B2B</h2>
+    <p>Après Verisure, j'ai fait de l'outbound B2B chez Junto, puis chez Nodale, où je suis passé Account Executive full cycle. C'est un changement de contexte, pas de mindset. Les prospects changent, les canaux changent (téléphone, LinkedIn, email plutôt que la porte), mais la logique reste identique.</p>
+    <p>Le mental forgé sur le terrain du Finistère Sud, c'est exactement ce qui me permet aujourd'hui de relancer sans me décourager, d'adapter mon discours sans perdre confiance, de mener une vente jusqu'à la signature, et de tenir sur la durée dans un métier où la résilience fait toute la différence.</p>
+    <p>La prospection terrain m'a appris une chose que je n'oublierai jamais : <strong>la persévérance n'est pas une qualité innée, c'est une habitude qui se construit une porte à la fois.</strong></p>
+
+  <div class="fin">
+    <a href="index.html#contact" class="btn">Me contacter</a>
+    <span>Mathis Tallec · Account Executive chez Nodale</span>
+  </div>
+</article>
+</body>
+</html>
