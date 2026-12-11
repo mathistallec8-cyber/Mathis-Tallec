@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mon cold call tient en une règle : répéter, questionner, se taire · Mathis Tallec</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234A22A8'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23F6F3EC' text-anchor='middle'%3EMT%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --violet: #4A22A8; --blanc-casse: #F6F3EC; --encre: #1C1230; --lilas: #BBA6F5;
+      --police: 'Sora', Arial, sans-serif; --rayon-bouton: 8px; --rayon-carte: 12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--blanc-casse); color: var(--encre); font-family: var(--police); font-size: 17px; line-height: 1.5; }
+    a { color: inherit; }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 8vw; background: var(--blanc-casse); border-bottom: 1px solid var(--violet);
+    }
+    .signature { font-size: 17px; color: var(--violet); text-decoration: none; }
+    .retour { font-size: 14px; text-decoration: none; }
+    .retour:hover { color: var(--violet); }
+    article { max-width: 720px; margin: 0 auto; padding: 136px 24px 80px; }
+    .tag { font-size: 14px; color: var(--violet); margin-bottom: 16px; }
+    h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; color: var(--violet); margin-bottom: 24px; }
+    h1 .t2 { color: var(--encre); }
+    .meta { font-size: 14px; padding-bottom: 32px; border-bottom: 1px solid var(--violet); margin-bottom: 40px; }
+    h2 { font-size: 24px; font-weight: 700; line-height: 1.15; color: var(--violet); margin: 56px 0 16px; }
+    p { margin-bottom: 24px; }
+    .lead { font-size: 20px; line-height: 1.45; }
+    strong { font-weight: 700; }
+    q { quotes: "« " " »"; }
+    ul { margin: 0 0 24px 24px; }
+    li { margin-bottom: 8px; }
+    .video { margin: 40px 0 48px; }
+    .video video { display: block; width: 100%; max-width: 420px; margin: 0 auto; border: 1px solid var(--violet); border-radius: var(--rayon-carte); background: var(--blanc-casse); }
+    .video figcaption { text-align: center; font-size: 14px; margin-top: 16px; }
+    .etapes { list-style: none; counter-reset: e; margin: 24px 0 32px; display: flex; flex-direction: column; gap: 16px; }
+    .etapes li { counter-increment: e; position: relative; margin: 0; padding: 24px 24px 24px 72px; border: 1px solid var(--violet); border-radius: var(--rayon-carte); }
+    .etapes li::before { content: counter(e); position: absolute; left: 24px; top: 20px; font-size: 24px; font-weight: 700; color: var(--violet); }
+    .etapes strong { color: var(--violet); }
+    .regle { background: var(--violet); color: var(--blanc-casse); border-radius: var(--rayon-carte); padding: 32px; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+    .ratios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0 32px; }
+    .ratios div { border-top: 1px solid var(--violet); padding-top: 8px; }
+    .ratio-num { display: block; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: var(--violet); line-height: 1.15; }
+    .ratio-label { font-size: 14px; }
+    .surligne { background: var(--lilas); padding: 0 4px; border-radius: 4px; }
+    .fin { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--violet); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: var(--rayon-bouton); background: var(--violet); color: var(--blanc-casse); font-weight: 700; font-size: 14px; text-decoration: none; }
+    @media (max-width: 640px) {
+      nav { padding: 16px 24px; }
+      article { padding-top: 112px; }
+      .ratios { grid-template-columns: 1fr; }
+      .etapes li { padding: 20px 20px 20px 56px; }
+      .etapes li::before { left: 20px; top: 17px; }
+      .regle { font-size: 20px; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="signature">Mathis</a>
+  <a href="index.html#blog" class="retour">← Retour au blog</a>
+</nav>
+<article>
+  <p class="tag">Prospection</p>
+  <h1>Mon cold call tient en une règle : <span class="t2">répéter, questionner, se taire.</span></h1>
+  <p class="meta">Mathis Tallec · décembre 2026 · 5 min de lecture</p>
+    <p class="lead">Il y a trois mois, mes cold calls partaient dans tous les sens. Aujourd'hui, je ne me perds plus en appel. Entre les deux&nbsp;: un coaching, un arbre de décision, et un copilote que j'ai construit avec Claude.</p>
+
+    <figure class="video">
+      <video src="../commun/videos/copilote-cold-call.mp4" poster="../commun/videos/copilote-cold-call.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+      <figcaption>Mon copilote de cold call en 41 secondes. Les données à l'écran sont fictives.</figcaption>
+    </figure>
+
+    <h2>Avant : un script papier, et moi perdu</h2>
+    <p>J'avais un script de cold call classique&nbsp;: une douzaine de questions, dans l'ordre. Sauf qu'un prospect ne répond jamais dans l'ordre. Dès qu'il sortait du chemin prévu, je ne savais plus quoi dire. Je posais trop de questions, sans savoir où j'allais.</p>
+
+    <h2>Le déclic : réécouter mes appels</h2>
+    <p>Avec le fondateur de Nodale, on a rejoué mes appels un par un. Le constat était simple&nbsp;: le problème n'était pas ce que je disais, c'était que je ne savais pas <strong>où aller</strong> selon la réponse.</p>
+
+    <h2>Version 1 : le script devient un arbre</h2>
+    <p>Mi-octobre, en une journée, j'ai transformé mon script en arbre de décision. Une question racine trie le prospect, puis trois branches de trois questions, selon sa réponse. Par exemple&nbsp;: <q>Aujourd'hui, vos relances clients, vous les gérez comment&nbsp;?</q> En interne, avec un prestataire ou pas vraiment&nbsp;: chaque réponse a son chemin.</p>
+    <p>Chaque branche se termine par une reformulation, <q>Si je comprends bien…</q>, puis par la demande de rendez-vous. Avec ça, impossible de se perdre.</p>
+
+    <h2>Version 2 : un parcours véloce</h2>
+    <p>L'arbre m'a appris à ne plus me perdre. Des semaines d'appels m'ont appris à aller plus vite. Mon script actuel tient en six étapes, les mêmes pour tout le monde&nbsp;:</p>
+    <ol class="etapes">
+      <li><strong>Ouverture transparente.</strong> <q>En toute transparence, c'est un appel de prospection. Je tombe au pire moment de votre journée, ou vous avez 45 secondes&nbsp;?</q></li>
+      <li><strong>Le constat.</strong> Un problème qui revient chez les gens qui ont le même poste que lui. Il change selon que j'ai en face un commercial, un marketeur ou un fondateur.</li>
+      <li><strong>Vérification.</strong> <q>Je suis complètement à côté de la plaque, ou ça fait partie de vos sujets&nbsp;?</q> Puis silence. Je note sa phrase mot pour mot.</li>
+      <li><strong>Le pitch en trois temps.</strong> Le problème, ce qu'on fait, le résultat pour lui. Seule la dernière phrase change selon son poste.</li>
+      <li><strong>Vérification.</strong> <q>C'est complètement hors sujet, ou ça peut vous parler&nbsp;?</q></li>
+      <li><strong>Le rendez-vous.</strong> Je reprends sa phrase, je propose trente minutes, <q>plutôt début ou fin de semaine&nbsp;?</q>, puis deux créneaux précis. Rien d'autre.</li>
+    </ol>
+    <p class="regle">À chaque réponse, une seule règle&nbsp;: je répète son mot, je pose une question, je me tais.</p>
+    <p>Les objections suivent la même logique&nbsp;: chaque réponse se termine par une question, jamais par une justification. Et la phrase notée à l'étape 3 devient mon close. Difficile de refuser un rendez-vous quand on vous répète ce que vous venez de dire.</p>
+
+    <h2>Le copilote : tout depuis un seul écran</h2>
+    <p>Un arbre sur papier, c'est mieux qu'un script. Un parcours qui s'affiche pendant l'appel, c'est encore mieux. Alors je me suis construit un copilote avec Claude&nbsp;: une petite application reliée à HubSpot, Gmail et Google Agenda. Je fais tout depuis là.</p>
+    <ul>
+      <li>Chaque matin, ma liste de tâches arrive de HubSpot, dans l'ordre.</li>
+      <li>Pendant l'appel, le parcours s'affiche et me dit où aller selon la réponse.</li>
+      <li>En fin d'appel, un bouton suffit&nbsp;: messagerie, RGPD, n'est plus dans la boîte, fait. Tout s'écrit dans HubSpot, rien à ressaisir.</li>
+      <li>Une messagerie devient une tâche à J+2 jours ouvrés, à la même heure. Si J+2 tombe pendant une semaine d'école, la tâche part sur la semaine du retour.</li>
+    </ul>
+    <p>La première version m'a pris une à deux heures. Je l'ai ensuite beaucoup retouchée, surtout pour en enlever&nbsp;: un outil de cold call doit rester simple, pas devenir une usine à gaz.</p>
+
+    <h2>Les résultats</h2>
+    <p>Depuis l'arbre, il me faut nettement moins d'appels pour décrocher un rendez-vous&nbsp;:</p>
+    <div class="ratios">
+      <div><span class="ratio-num">187</span><span class="ratio-label">appels par RDV en octobre</span></div>
+      <div><span class="ratio-num">118</span><span class="ratio-label">appels par RDV en novembre</span></div>
+      <div><span class="ratio-num">117</span><span class="ratio-label">appels par RDV en décembre (au 9)</span></div>
+    </div>
+    <p>Je ne mets pas tout sur le compte de l'arbre&nbsp;: l'expérience joue aussi. Mais je prends plus de rendez-vous chaque mois, et <span class="surligne">9 opportunités confirmées</span> sont sorties de mes 27 rendez-vous en 11 semaines.</p>
+
+    <h2>Ce que j'en retiens</h2>
+    <ul>
+      <li><strong>Simple bat complet.</strong> Chaque fois que j'ai enlevé une étape, j'ai gagné en vitesse.</li>
+      <li><strong>Le silence travaille pour moi.</strong> Après une question, c'est au prospect de parler.</li>
+      <li><strong>Une objection appelle une question, pas un argument.</strong></li>
+    </ul>
+
+  <div class="fin">
+    <a href="index.html#contact" class="btn">Me contacter</a>
+    <span>Mathis Tallec · Account Executive chez Nodale</span>
+  </div>
+</article>
+</body>
+</html>

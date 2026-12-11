@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon cold call tient en une règle : répéter, questionner, se taire — Mathis Tallec</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <script>
+    (function() {
+      const t = localStorage.getItem('mt-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F7F4EF;
+      --ink: #1A1A1A;
+      --ink-light: #555;
+      --rule: #DDD8CF;
+      --accent: #2B4C8C;
+      --nav-bg: rgba(247, 244, 239, 0.95);
+      --body-text: #444;
+      --highlight-bg: #ffffff;
+    }
+    [data-theme="dark"] {
+      --cream: #111111;
+      --ink: #EDEBE6;
+      --ink-light: #888;
+      --rule: #2A2A2A;
+      --accent: #7090D9;
+      --nav-bg: rgba(17, 17, 17, 0.95);
+      --body-text: #AAAAAA;
+      --highlight-bg: #1A1A1A;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      animation: pageIn 0.4s ease forwards;
+    }
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* PROGRESS BAR */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      padding: 1.2rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--nav-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      z-index: 100;
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-back { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
+    .nav-back:hover { color: var(--ink); }
+    .theme-btn {
+      background: none;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s;
+      flex-shrink: 0;
+    }
+    .theme-btn:hover { border-color: var(--ink); }
+
+    /* ARTICLE */
+    .article-wrap { max-width: 720px; margin: 0 auto; padding: 10rem 2rem 6rem; }
+    .article-tag { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; display: block; }
+    .article-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; }
+    .article-meta { font-size: 0.8rem; color: var(--ink-light); letter-spacing: 0.05em; padding-bottom: 2rem; border-bottom: 1px solid var(--rule); margin-bottom: 3rem; }
+    .article-body h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; margin: 3rem 0 1rem; color: var(--ink); }
+    .article-body p { margin-bottom: 1.5rem; font-size: 1rem; color: var(--body-text); }
+    .article-body strong { font-weight: 500; color: var(--ink); }
+    .article-body ul { margin: 1rem 0 1.5rem 1.5rem; }
+    .article-body li { margin-bottom: 0.6rem; font-size: 1rem; color: var(--body-text); }
+    .article-footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .btn-back { display: inline-block; padding: 0.8rem 1.8rem; border: 1px solid var(--ink); color: var(--ink); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: background 0.2s, color 0.2s; }
+    .btn-back:hover { background: var(--ink); color: var(--cream); }
+
+    .article-body .lead { font-size: 1.1rem; color: var(--ink); }
+    .article-body q { quotes: "« " " »"; font-style: italic; }
+    .video { margin: 2.5rem 0 3rem; }
+    .video video { display: block; width: 100%; max-width: 420px; margin: 0 auto; border: 1px solid var(--rule); background: var(--highlight-bg); }
+    .video figcaption { text-align: center; font-size: 0.8rem; color: var(--ink-light); margin-top: 0.8rem; }
+    .etapes { list-style: none; counter-reset: e; margin: 1.5rem 0 2rem; border-top: 1px solid var(--rule); }
+    .etapes li { counter-increment: e; position: relative; padding: 1.1rem 0 1.1rem 3rem; border-bottom: 1px solid var(--rule); color: var(--body-text); }
+    .etapes li::before { content: counter(e, decimal-leading-zero); position: absolute; left: 0; top: 1.05rem; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--accent); }
+    .article-body .regle { background: var(--highlight-bg); border-left: 3px solid var(--accent); padding: 1.4rem 1.6rem; font-family: 'Playfair Display', serif; font-size: 1.25rem; line-height: 1.5; color: var(--ink); }
+    .ratios { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.5rem 0 2rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .ratios div { padding: 1.4rem 1rem; border-right: 1px solid var(--rule); }
+    .ratios div:last-child { border-right: none; }
+    .ratio-num { display: block; font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
+    .ratio-label { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-light); }
+    @media (max-width: 600px) { .ratios { grid-template-columns: 1fr; } .ratios div { border-right: none; border-bottom: 1px solid var(--rule); } .ratios div:last-child { border-bottom: none; } }
+
+    /* BACK TO TOP */
+    #back-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px;
+      height: 44px;
+      background: var(--ink);
+      color: var(--cream);
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.2s;
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #back-top.visible { opacity: 1; pointer-events: auto; }
+    #back-top:hover { transform: translateY(-3px); }
+
+    @media (max-width: 600px) {
+      nav { padding: 1.2rem 1.2rem; }
+      .article-wrap { padding: 8rem 1.2rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav>
+  <a href="../index.html" class="nav-logo">MT.</a>
+  <div class="nav-right">
+    <a href="../index.html#blog" class="nav-back">← Retour au blog</a>
+    <button class="theme-btn" id="theme-toggle" aria-label="Basculer le thème">🌙</button>
+  </div>
+</nav>
+
+<div class="article-wrap">
+  <span class="article-tag">Prospection</span>
+  <h1 class="article-title">Mon cold call tient en une règle : répéter, questionner, se taire</h1>
+  <p class="article-meta">Mathis Tallec · Décembre 2026 · 5 min de lecture</p>
+
+  <div class="article-body">
+    <p class="lead">Il y a trois mois, mes cold calls partaient dans tous les sens. Aujourd'hui, je ne me perds plus en appel. Entre les deux&nbsp;: un coaching, un arbre de décision, et un copilote que j'ai construit avec Claude.</p>
+
+    <figure class="video">
+      <video src="../commun/videos/copilote-cold-call.mp4" poster="../commun/videos/copilote-cold-call.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+      <figcaption>Mon copilote de cold call en 41 secondes. Les données à l'écran sont fictives.</figcaption>
+    </figure>
+
+    <h2>Avant : un script papier, et moi perdu</h2>
+    <p>J'avais un script de cold call classique&nbsp;: une douzaine de questions, dans l'ordre. Sauf qu'un prospect ne répond jamais dans l'ordre. Dès qu'il sortait du chemin prévu, je ne savais plus quoi dire. Je posais trop de questions, sans savoir où j'allais.</p>
+
+    <h2>Le déclic : réécouter mes appels</h2>
+    <p>Avec le fondateur de Nodale, on a rejoué mes appels un par un. Le constat était simple&nbsp;: le problème n'était pas ce que je disais, c'était que je ne savais pas <strong>où aller</strong> selon la réponse.</p>
+
+    <h2>Version 1 : le script devient un arbre</h2>
+    <p>Mi-octobre, en une journée, j'ai transformé mon script en arbre de décision. Une question racine trie le prospect, puis trois branches de trois questions, selon sa réponse. Par exemple&nbsp;: <q>Aujourd'hui, vos relances clients, vous les gérez comment&nbsp;?</q> En interne, avec un prestataire ou pas vraiment&nbsp;: chaque réponse a son chemin.</p>
+    <p>Chaque branche se termine par une reformulation, <q>Si je comprends bien…</q>, puis par la demande de rendez-vous. Avec ça, impossible de se perdre.</p>
+
+    <h2>Version 2 : un parcours véloce</h2>
+    <p>L'arbre m'a appris à ne plus me perdre. Des semaines d'appels m'ont appris à aller plus vite. Mon script actuel tient en six étapes, les mêmes pour tout le monde&nbsp;:</p>
+    <ol class="etapes">
+      <li><strong>Ouverture transparente.</strong> <q>En toute transparence, c'est un appel de prospection. Je tombe au pire moment de votre journée, ou vous avez 45 secondes&nbsp;?</q></li>
+      <li><strong>Le constat.</strong> Un problème qui revient chez les gens qui ont le même poste que lui. Il change selon que j'ai en face un commercial, un marketeur ou un fondateur.</li>
+      <li><strong>Vérification.</strong> <q>Je suis complètement à côté de la plaque, ou ça fait partie de vos sujets&nbsp;?</q> Puis silence. Je note sa phrase mot pour mot.</li>
+      <li><strong>Le pitch en trois temps.</strong> Le problème, ce qu'on fait, le résultat pour lui. Seule la dernière phrase change selon son poste.</li>
+      <li><strong>Vérification.</strong> <q>C'est complètement hors sujet, ou ça peut vous parler&nbsp;?</q></li>
+      <li><strong>Le rendez-vous.</strong> Je reprends sa phrase, je propose trente minutes, <q>plutôt début ou fin de semaine&nbsp;?</q>, puis deux créneaux précis. Rien d'autre.</li>
+    </ol>
+    <p class="regle">À chaque réponse, une seule règle&nbsp;: je répète son mot, je pose une question, je me tais.</p>
+    <p>Les objections suivent la même logique&nbsp;: chaque réponse se termine par une question, jamais par une justification. Et la phrase notée à l'étape 3 devient mon close. Difficile de refuser un rendez-vous quand on vous répète ce que vous venez de dire.</p>
+
+    <h2>Le copilote : tout depuis un seul écran</h2>
+    <p>Un arbre sur papier, c'est mieux qu'un script. Un parcours qui s'affiche pendant l'appel, c'est encore mieux. Alors je me suis construit un copilote avec Claude&nbsp;: une petite application reliée à HubSpot, Gmail et Google Agenda. Je fais tout depuis là.</p>
+    <ul>
+      <li>Chaque matin, ma liste de tâches arrive de HubSpot, dans l'ordre.</li>
+      <li>Pendant l'appel, le parcours s'affiche et me dit où aller selon la réponse.</li>
+      <li>En fin d'appel, un bouton suffit&nbsp;: messagerie, RGPD, n'est plus dans la boîte, fait. Tout s'écrit dans HubSpot, rien à ressaisir.</li>
+      <li>Une messagerie devient une tâche à J+2 jours ouvrés, à la même heure. Si J+2 tombe pendant une semaine d'école, la tâche part sur la semaine du retour.</li>
+    </ul>
+    <p>La première version m'a pris une à deux heures. Je l'ai ensuite beaucoup retouchée, surtout pour en enlever&nbsp;: un outil de cold call doit rester simple, pas devenir une usine à gaz.</p>
+
+    <h2>Les résultats</h2>
+    <p>Depuis l'arbre, il me faut nettement moins d'appels pour décrocher un rendez-vous&nbsp;:</p>
+    <div class="ratios">
+      <div><span class="ratio-num">187</span><span class="ratio-label">appels par RDV en octobre</span></div>
+      <div><span class="ratio-num">118</span><span class="ratio-label">appels par RDV en novembre</span></div>
+      <div><span class="ratio-num">117</span><span class="ratio-label">appels par RDV en décembre (au 9)</span></div>
+    </div>
+    <p>Je ne mets pas tout sur le compte de l'arbre&nbsp;: l'expérience joue aussi. Mais je prends plus de rendez-vous chaque mois, et <strong>9 opportunités confirmées</strong> sont sorties de mes 27 rendez-vous en 11 semaines.</p>
+
+    <h2>Ce que j'en retiens</h2>
+    <ul>
+      <li><strong>Simple bat complet.</strong> Chaque fois que j'ai enlevé une étape, j'ai gagné en vitesse.</li>
+      <li><strong>Le silence travaille pour moi.</strong> Après une question, c'est au prospect de parler.</li>
+      <li><strong>Une objection appelle une question, pas un argument.</strong></li>
+    </ul>
+  </div>
+
+  <div class="article-footer">
+    <a href="../index.html#blog" class="btn-back">← Retour au blog</a>
+    <span style="font-size:0.82rem; color: var(--ink-light);">Mathis Tallec · Account Executive @ Nodale</span>
+  </div>
+</div>
+
+<button id="back-top" aria-label="Retour en haut">↑</button>
+
+<script>
+  // THEME
+  const html = document.documentElement;
+  const themeBtn = document.getElementById('theme-toggle');
+  function applyTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('mt-theme', theme);
+  }
+  themeBtn.addEventListener('click', () => {
+    applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  applyTheme(html.getAttribute('data-theme'));
+
+  // READING PROGRESS
+  const progressBar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (total > 0 ? (scrolled / total) * 100 : 0) + '%';
+  }, { passive: true });
+
+  // BACK TO TOP
+  const backTop = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('visible', window.scrollY > 400);
+  }, { passive: true });
+  backTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // PAGE TRANSITIONS
+  document.querySelectorAll('a[href]').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && !href.startsWith('#') && !href.startsWith('http') && !href.startsWith('mailto') && !href.startsWith('tel')) {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        document.body.style.animation = 'none';
+        document.body.style.transition = 'opacity 0.25s ease';
+        document.body.style.opacity = '0';
+        setTimeout(() => { window.location.href = href; }, 260);
+      });
+    }
+  });
+</script>
+</body>
+</html>

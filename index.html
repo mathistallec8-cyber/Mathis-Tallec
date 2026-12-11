@@ -344,12 +344,19 @@
     .stack-logo img { width: 28px; height: 28px; object-fit: contain; display: block; }
     .stack-name { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1rem; line-height: 1.3; }
     .stack-use { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-light); }
-    .stack-note { margin-top: 2rem; font-size: 0.9rem; color: var(--ink-light); max-width: 640px; }
+    .copilote {
+      display: grid; grid-template-columns: 260px 1fr; gap: 3.5rem; align-items: center;
+      margin-top: 4rem; padding-top: 4rem; border-top: 1px solid var(--rule);
+    }
+    .copilote video { width: 100%; display: block; border: 1px solid var(--rule); background: #fff; }
+    .copilote-tag { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 1rem; }
+    .copilote-title { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 700; line-height: 1.25; margin-bottom: 1rem; max-width: 480px; }
+    .copilote-desc { font-size: 0.95rem; color: var(--ink-light); max-width: 480px; margin-bottom: 2rem; }
 
     /* ── BLOG ── */
     .blog-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 0;
       border: 1px solid var(--rule);
     }
@@ -362,7 +369,9 @@
       display: flex;
       flex-direction: column;
     }
-    .blog-card:last-child { border-right: none; }
+    .blog-card { border-bottom: 1px solid var(--rule); }
+    .blog-card:nth-child(2n) { border-right: none; }
+    .blog-card:nth-last-child(-n+2) { border-bottom: none; }
     .blog-card:hover { background: rgba(255,255,255,0.7); }
     .blog-tag {
       font-size: 0.7rem;
@@ -511,6 +520,9 @@
       .stack-item { flex-basis: 50%; }
       .stack-item { padding: 1.2rem 1rem; gap: 0.7rem; }
       .blog-grid { grid-template-columns: 1fr; }
+      .blog-card:nth-last-child(2) { border-bottom: 1px solid var(--rule); }
+      .copilote { grid-template-columns: 1fr; gap: 2rem; margin-top: 3rem; padding-top: 3rem; }
+      .copilote video { max-width: 280px; margin: 0 auto; }
       .blog-card { border-right: none; border-bottom: 1px solid var(--rule); }
       .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
       footer { flex-direction: column; gap: 0.5rem; text-align: center; }
@@ -730,7 +742,15 @@
       <div><div class="stack-name">Slack</div><div class="stack-use">Communication</div></div>
     </div>
   </div>
-  <p class="stack-note">Mention spéciale à Claude, que j'utilise tous les jours dans mon process commercial.</p>
+  <div class="copilote">
+    <video src="commun/videos/copilote-cold-call.mp4" poster="commun/videos/copilote-cold-call.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Démonstration du copilote de cold call"></video>
+    <div>
+      <p class="copilote-tag">Fait maison</p>
+      <h3 class="copilote-title">Mon copilote de cold call, construit avec Claude</h3>
+      <p class="copilote-desc">Relié à HubSpot, Gmail et Google Agenda&nbsp;: mes tâches du jour, le parcours d'appel et la fin d'appel en un clic, depuis un seul écran.</p>
+      <a href="articles/article4.html" class="btn-secondary">Comment je l'ai construit →</a>
+    </div>
+  </div>
 </section>
 
 <!-- BLOG -->
@@ -740,6 +760,12 @@
     <h2 class="section-title">Blog</h2>
   </div>
   <div class="blog-grid">
+    <a href="articles/article4.html" class="blog-card">
+      <div class="blog-tag">Prospection</div>
+      <h3 class="blog-title">Mon cold call tient en une règle : répéter, questionner, se taire</h3>
+      <p class="blog-excerpt">Du script papier à l'arbre de décision, puis au copilote que j'ai construit avec Claude. Ma méthode, et ce qu'elle a changé.</p>
+      <span class="blog-arrow">Lire →</span>
+    </a>
     <a href="articles/article1.html" class="blog-card">
       <div class="blog-tag">Prospection</div>
       <h3 class="blog-title">Ce que m'a appris la prospection terrain chez Verisure</h3>

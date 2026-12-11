@@ -121,10 +121,16 @@
     .stack-logo img { width: 28px; height: 28px; object-fit: contain; display: block; }
     .stack-name { font-weight: 700; line-height: 1.3; }
     .stack-use { font-size: 14px; }
-    .encadre {
-      margin-top: 40px; background: var(--lilas); color: var(--encre);
-      border-radius: var(--rayon-carte); padding: 24px 32px; max-width: 760px;
+    .copilote {
+      display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: center;
+      margin-top: 64px; padding: 40px; border: 1px solid var(--violet); border-radius: var(--rayon-carte);
     }
+    .copilote video { width: 100%; display: block; border-radius: var(--rayon-carte); border: 1px solid var(--violet); }
+    .copilote h3 { font-size: 24px; margin-bottom: 16px; max-width: 480px; }
+    .copilote p { max-width: 480px; margin-bottom: 32px; }
+    .btn-violet { background: var(--violet); color: var(--blanc-casse); }
+    .btn-violet:hover { border-color: var(--encre); }
+    .cartes-2 { grid-template-columns: repeat(2, 1fr); }
 
     /* Blog */
     .blog-card { display: flex; flex-direction: column; text-decoration: none; }
@@ -179,6 +185,8 @@
       section { padding: 80px var(--marge); }
       .section-title { margin-bottom: 40px; }
       .cartes, .contact-grid { grid-template-columns: 1fr; }
+      .copilote { grid-template-columns: 1fr; gap: 32px; padding: 24px; margin-top: 40px; }
+      .copilote video { max-width: 280px; margin: 0 auto; }
       .contact-grid { gap: 56px; }
       .timeline-item { grid-template-columns: 1fr; gap: 8px; }
       .stack-grid { gap: 12px; }
@@ -324,12 +332,25 @@
       <div><div class="stack-name">Slack</div><div class="stack-use">Communication</div></div>
     </div>
   </div>
-  <p class="encadre">Mention spéciale à Claude, que j'utilise tous les jours dans mon process commercial.</p>
+  <div class="copilote">
+    <video src="../commun/videos/copilote-cold-call.mp4" poster="../commun/videos/copilote-cold-call.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Démonstration du copilote de cold call"></video>
+    <div>
+      <h3>Mon copilote de cold call, <span class="t2">construit avec Claude.</span></h3>
+      <p>Relié à HubSpot, Gmail et Google Agenda&nbsp;: mes tâches du jour, le parcours d'appel et la fin d'appel en un clic, depuis un seul écran.</p>
+      <a href="article4.html" class="btn btn-violet">Comment je l'ai construit →</a>
+    </div>
+  </div>
 </section>
 
 <section id="blog">
   <h2 class="section-title">Ce que le terrain <span class="t2">m'a appris.</span></h2>
-  <div class="cartes">
+  <div class="cartes cartes-2">
+    <a href="article4.html" class="carte blog-card">
+      <p class="tag">Prospection</p>
+      <h3>Mon cold call tient en une règle : répéter, questionner, se taire</h3>
+      <p>Du script papier à l'arbre de décision, puis au copilote que j'ai construit avec Claude. Ma méthode, et ce qu'elle a changé.</p>
+      <span class="lire">Lire l'article →</span>
+    </a>
     <a href="../articles/article1.html" class="carte blog-card">
       <p class="tag">Prospection</p>
       <h3>Ce que m'a appris la prospection terrain chez Verisure</h3>
