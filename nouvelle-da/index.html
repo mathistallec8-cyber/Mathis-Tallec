@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mathis Tallec · Account Executive & SDR B2B</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234A22A8'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23F6F3EC' text-anchor='middle'%3EMT%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --violet: #4A22A8;
+      --blanc-casse: #F6F3EC;
+      --encre: #1C1230;
+      --lilas: #BBA6F5;
+      --police: 'Sora', Arial, sans-serif;
+      --rayon-bouton: 8px;
+      --rayon-carte: 12px;
+      --marge: 8vw;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--blanc-casse);
+      color: var(--encre);
+      font-family: var(--police);
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    h1, h2, h3 { font-weight: 700; line-height: 1.1; color: var(--violet); }
+    .t2 { color: var(--encre); }
+    .mode-violet { background: var(--violet); color: var(--blanc-casse); }
+    .mode-violet h1, .mode-violet h2, .mode-violet h3 { color: var(--blanc-casse); }
+    .mode-violet .t2, .mode-violet .accent { color: var(--lilas); }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px var(--marge);
+      background: var(--blanc-casse);
+      border-bottom: 1px solid var(--violet);
+    }
+    .signature { font-size: 17px; font-weight: 400; color: var(--violet); text-decoration: none; }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a { font-size: 14px; text-decoration: none; color: var(--encre); }
+    .nav-links a:hover { color: var(--violet); }
+    .hamburger { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--violet); margin: 5px 0; }
+
+    /* Boutons */
+    .btn {
+      display: inline-flex; align-items: center; min-height: 48px;
+      padding: 0 24px; border-radius: var(--rayon-bouton);
+      font-size: 14px; font-weight: 700; text-decoration: none;
+      border: 1px solid transparent; cursor: pointer; font-family: var(--police);
+    }
+    .btn-plein { background: var(--blanc-casse); color: var(--violet); }
+    .btn-contour { border-color: var(--blanc-casse); color: var(--blanc-casse); }
+    .btn-plein:hover, .btn-contour:hover { border-color: var(--lilas); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      padding: 136px var(--marge) 80px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center;
+    }
+    .eyebrow { font-size: 14px; color: var(--lilas); margin-bottom: 24px; }
+    .hero h1 { font-size: 56px; letter-spacing: -0.02em; margin-bottom: 24px; }
+    .hero-claim { font-size: 36px; letter-spacing: -0.02em; margin-bottom: 24px; max-width: 560px; }
+    .hero-text { max-width: 480px; margin-bottom: 40px; }
+    .ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-right { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; max-width: 360px; justify-self: center; width: 100%; }
+    .photo { width: 100%; aspect-ratio: 4 / 5; border-radius: var(--rayon-carte); overflow: hidden; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; width: 100%; }
+    .stat { border-top: 1px solid var(--lilas); padding-top: 8px; }
+    .stat-num { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .stat-label { font-size: 14px; }
+    .source { grid-column: 1 / -1; font-size: 14px; color: var(--lilas); }
+
+    /* Sections */
+    section { padding: 112px var(--marge); }
+    .section-title { font-size: 36px; letter-spacing: -0.02em; margin-bottom: 64px; max-width: 760px; }
+
+    /* Expertise */
+    .cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .carte {
+      background: var(--blanc-casse);
+      border: 1px solid var(--violet);
+      border-radius: var(--rayon-carte);
+      padding: 32px;
+    }
+    .carte h3 { font-size: 20px; margin-bottom: 16px; }
+
+    /* Parcours */
+    .timeline-item {
+      display: grid; grid-template-columns: 200px 1fr; gap: 40px;
+      padding: 40px 0; border-top: 1px solid var(--violet);
+    }
+    .timeline-item:last-child { border-bottom: 1px solid var(--violet); }
+    .date { font-size: 14px; padding-top: 6px; }
+    .entreprise { font-size: 24px; margin-bottom: 8px; }
+    .poste { font-weight: 700; margin-bottom: 16px; }
+    .chiffre { background: var(--lilas); color: var(--encre); padding: 0 4px; border-radius: 4px; }
+
+    /* Outils */
+    .stack-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .stack-item {
+      flex: 0 0 calc(25% - 12px);
+      display: flex; align-items: center; gap: 16px;
+      padding: 24px;
+      border: 1px solid var(--violet); border-radius: var(--rayon-carte);
+      background: var(--blanc-casse);
+    }
+    .stack-logo { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .stack-logo svg { width: 28px; height: 28px; }
+    .stack-logo img { width: 28px; height: 28px; object-fit: contain; display: block; }
+    .stack-name { font-weight: 700; line-height: 1.3; }
+    .stack-use { font-size: 14px; }
+    .encadre {
+      margin-top: 40px; background: var(--lilas); color: var(--encre);
+      border-radius: var(--rayon-carte); padding: 24px 32px; max-width: 760px;
+    }
+
+    /* Blog */
+    .blog-card { display: flex; flex-direction: column; text-decoration: none; }
+    .blog-card:hover { border-width: 2px; padding: 31px; }
+    .tag { font-size: 14px; color: var(--violet); margin-bottom: 16px; }
+    .blog-card h3 { margin-bottom: 16px; }
+    .blog-card p { flex: 1; margin-bottom: 24px; }
+    .lire { font-size: 14px; font-weight: 700; color: var(--violet); }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+    .contact-text { margin-bottom: 40px; max-width: 480px; }
+    .contact-link {
+      display: flex; gap: 24px; align-items: baseline;
+      padding: 16px 0; border-bottom: 1px solid var(--lilas);
+      text-decoration: none;
+    }
+    .contact-link:first-child { border-top: 1px solid var(--lilas); }
+    .contact-link span { font-size: 14px; color: var(--lilas); min-width: 88px; }
+    form { display: flex; flex-direction: column; gap: 24px; }
+    label { display: block; font-size: 14px; color: var(--lilas); margin-bottom: 8px; }
+    input, textarea {
+      width: 100%; font-family: var(--police); font-size: 17px;
+      color: var(--blanc-casse); background: transparent;
+      border: 1px solid var(--lilas); border-radius: var(--rayon-bouton);
+      padding: 12px 16px; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--blanc-casse); }
+    input::placeholder, textarea::placeholder { color: var(--lilas); }
+    textarea { height: 136px; resize: none; }
+    form .btn { align-self: flex-start; }
+
+    footer {
+      padding: 24px var(--marge);
+      display: flex; justify-content: space-between; gap: 16px;
+      font-size: 14px; border-top: 1px solid var(--violet);
+    }
+
+    @media (max-width: 860px) {
+      :root { --marge: 24px; }
+      .hamburger { display: block; }
+      .nav-links {
+        display: none; position: fixed; top: 57px; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: var(--blanc-casse);
+        border-bottom: 1px solid var(--violet);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 16px 24px; font-size: 17px; }
+      .hero { grid-template-columns: 1fr; padding-top: 112px; gap: 48px; }
+      .hero h1 { font-size: 44px; }
+      .hero-claim, .section-title { font-size: 30px; }
+      section { padding: 80px var(--marge); }
+      .section-title { margin-bottom: 40px; }
+      .cartes, .contact-grid { grid-template-columns: 1fr; }
+      .contact-grid { gap: 56px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+      .stack-grid { gap: 12px; }
+      .stack-item { flex-basis: calc(50% - 6px); padding: 16px; gap: 12px; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="signature">Mathis</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#expertise" onclick="closeMenu()">Expertise</a></li>
+    <li><a href="#parcours" onclick="closeMenu()">Parcours</a></li>
+    <li><a href="#outils" onclick="closeMenu()">Outils</a></li>
+    <li><a href="#blog" onclick="closeMenu()">Blog</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-controls="nav-links"><span></span><span></span><span></span></button>
+</nav>
+
+<header class="hero mode-violet">
+  <div>
+    <p class="eyebrow">Account Executive · ex-SDR · Bretagne</p>
+    <h1>Mathis Tallec</h1>
+    <p class="hero-claim"><strong>De l'appel à froid <span class="accent">à la signature.</span></strong></p>
+    <p class="hero-text">SDR passé Account Executive full cycle chez Nodale, je cherche un CDI de commercial B2B en Bretagne.</p>
+    <div class="ctas">
+      <a href="#contact" class="btn btn-plein">Me contacter</a>
+      <a href="#parcours" class="btn btn-contour">Mon parcours</a>
+      <a href="../cv/CV_Mathis_Tallec.pdf" download class="btn btn-contour">Télécharger mon CV</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="photo"><img src="../commun/photo.png" alt="Mathis Tallec"></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">18&nbsp;624</div><div class="stat-label">appels B2B passés</div></div>
+      <div class="stat"><div class="stat-num">95</div><div class="stat-label">RDV générés</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-label">opportunités en 11 semaines</div></div>
+      <div class="stat"><div class="stat-num">40</div><div class="stat-label">contrats signés</div></div>
+      <p class="source">Junto, Nodale et Verisure, 2024-2026</p>
+    </div>
+  </div>
+</header>
+
+<section id="expertise">
+  <h2 class="section-title">Je prospecte, <span class="t2">je qualifie, je signe.</span></h2>
+  <div class="cartes">
+    <div class="carte"><h3>Prospection outbound</h3><p>Identification et qualification de prospects B2B via cold email, LinkedIn et téléphone. Structuration de séquences multicanal efficaces.</p></div>
+    <div class="carte"><h3>Qualification &amp; discovery</h3><p>Conduite d'appels de découverte pour identifier les besoins, qualifier les opportunités et transmettre des leads chauds aux Account Executives.</p></div>
+    <div class="carte"><h3>CRM &amp; pipeline</h3><p>Gestion rigoureuse du pipeline commercial. Suivi des KPIs, reporting et optimisation continue des séquences de prospection.</p></div>
+    <div class="carte"><h3>Relation client</h3><p>Construction de relations durables avec les prospects. Gestion des objections et accompagnement tout au long du cycle de vente.</p></div>
+    <div class="carte"><h3>Community management</h3><p>4 ans de gestion des réseaux sociaux d'un club de football. Animation de communauté, engagement et création de contenu régulier.</p></div>
+    <div class="carte"><h3>Événementiel commercial</h3><p>Organisation et participation à des salons et journées portes ouvertes. Représentation de l'entreprise et développement de partenariats.</p></div>
+  </div>
+</section>
+
+<section id="parcours">
+  <h2 class="section-title">Du porte-à-porte <span class="t2">au SaaS full cycle.</span></h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="date">Sept. 2026 · aujourd'hui</div>
+      <div>
+        <h3 class="entreprise">Nodale</h3>
+        <p class="poste">Account Executive full cycle · ex-SDR · SaaS d'agents IA</p>
+        <p>Nodale déploie sur le site de ses clients des agents IA qui qualifient les visiteurs et font des démos sur mesure, 24/7. En 11 semaines comme SDR : 3&nbsp;624 appels, 27 RDV obtenus auprès de 25 entreprises, <span class="chiffre">9 opportunités confirmées</span> et 86&nbsp;% de présence aux RDV. Depuis décembre 2026, passage en Account Executive full cycle, de la prospection à la signature.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="date">Oct. 2025 · sept. 2026</div>
+      <div>
+        <h3 class="entreprise">Junto</h3>
+        <p class="poste">SDR · Agence d'acquisition digitale B2B</p>
+        <p>Plus de 15&nbsp;000 appels réalisés, 68 RDV générés, dont 46&nbsp;% transformés en opportunités. Conception de scripts d'appel (méthodologie DIP) et de séquences email (méthodologie DIVAS).</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="date">Oct. 2024 · sept. 2025</div>
+      <div>
+        <h3 class="entreprise">Verisure Brest</h3>
+        <p class="poste">Alternant expert sécurité</p>
+        <p>40 contrats signés en 10 mois, panier moyen 750&nbsp;€. Prospection terrain B2C/B2B, cycle de vente complet de la qualification à la signature.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="date">Nov. · déc. 2023</div>
+      <div>
+        <h3 class="entreprise">CCI Formation Saint-Brieuc</h3>
+        <p class="poste">Stagiaire commercial</p>
+        <p>Prospection d'entreprises pour le recrutement d'alternants. Organisation d'événements commerciaux et développement de partenariats B2B.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="date">Mai · juin 2023</div>
+      <div>
+        <h3 class="entreprise">Volkswagen Saint-Brieuc</h3>
+        <p class="poste">Stagiaire commercial automobile</p>
+        <p>Accueil et qualification des prospects en concession. Accompagnement des clients dans leur parcours d'achat automobile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="outils">
+  <h2 class="section-title">Mes outils, <span class="t2">Claude en tête.</span></h2>
+  <div class="stack-grid">
+
+    <div class="stack-item">
+      <div class="stack-logo"><svg style="fill:#D97757" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></div>
+      <div><div class="stack-name">Claude</div><div class="stack-use">IA au quotidien</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-logo"><svg style="fill:#FF7A59" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg></div>
+      <div><div class="stack-name">HubSpot</div><div class="stack-use">CRM</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-logo"><img src="../commun/logos/ringover.png" alt="" width="28" height="28"></div>
+      <div><div class="stack-name">Ringover</div><div class="stack-use">Téléphonie</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-logo"><img src="../commun/logos/allo.png" alt="" width="28" height="28"></div>
+      <div><div class="stack-name">Allo</div><div class="stack-use">Téléphonie</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-logo"><img src="../commun/logos/linkedin.svg" alt="" width="28" height="28"></div>
+      <div><div class="stack-name">LinkedIn</div><div class="stack-use">Prospection</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-logo"><img src="../commun/logos/pharow.png" alt="" width="28" height="28"></div>
+      <div><div class="stack-name">Pharow</div><div class="stack-use">Data & ciblage</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-logo"><img src="../commun/logos/lemlist.png" alt="" width="28" height="28"></div>
+      <div><div class="stack-name">Lemlist</div><div class="stack-use">Séquences email</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-logo"><svg style="fill:#4285F4" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg></div>
+      <div><div class="stack-name">Google Workspace</div><div class="stack-use">Bureautique</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-logo"><img src="../commun/logos/slack.svg" alt="" width="28" height="28"></div>
+      <div><div class="stack-name">Slack</div><div class="stack-use">Communication</div></div>
+    </div>
+  </div>
+  <p class="encadre">Mention spéciale à Claude, que j'utilise tous les jours dans mon process commercial.</p>
+</section>
+
+<section id="blog">
+  <h2 class="section-title">Ce que le terrain <span class="t2">m'a appris.</span></h2>
+  <div class="cartes">
+    <a href="../articles/article1.html" class="carte blog-card">
+      <p class="tag">Prospection</p>
+      <h3>Ce que m'a appris la prospection terrain chez Verisure</h3>
+      <p>Du porte-à-porte au cold email B2B, les réflexes que j'ai développés sur le terrain et qui changent tout dans la prospection.</p>
+      <span class="lire">Lire l'article →</span>
+    </a>
+    <a href="../articles/article2.html" class="carte blog-card">
+      <p class="tag">Outils</p>
+      <h3>Comment j'utilise un CRM pour structurer ma prospection</h3>
+      <p>Pipeline, séquences, relances, ma méthode concrète pour ne jamais laisser un lead sans suite et suivre mes KPIs au quotidien.</p>
+      <span class="lire">Lire l'article →</span>
+    </a>
+    <a href="../articles/article3.html" class="carte blog-card">
+      <p class="tag">Personal branding</p>
+      <h3>Community manager d'un club de foot : ce que ça m'a appris sur l'engagement</h3>
+      <p>4 ans à animer une communauté passionnée. Les leçons que j'applique aujourd'hui dans ma relation avec les prospects.</p>
+      <span class="lire">Lire l'article →</span>
+    </a>
+  </div>
+</section>
+
+<section id="contact" class="mode-violet">
+  <h2 class="section-title">Un CDI en Bretagne ? <span class="t2">Parlons-en.</span></h2>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-text">Je recherche un CDI de commercial B2B en Bretagne. Échangeons directement par téléphone, email ou LinkedIn.</p>
+      <div>
+        <a href="mailto:mathistallec8@gmail.com" class="contact-link"><span>Email</span>mathistallec8@gmail.com</a>
+        <a href="tel:0631985990" class="contact-link"><span>Téléphone</span>06 31 98 59 90</a>
+        <a href="https://www.linkedin.com/in/mathis-tallec" target="_blank" rel="noopener" class="contact-link"><span>LinkedIn</span>Mathis Tallec</a>
+      </div>
+    </div>
+    <form action="https://formspree.io/f/mvkppddr" method="POST">
+      <div><label for="f-nom">Votre nom</label><input type="text" id="f-nom" name="nom" autocomplete="name" placeholder="Jean Dupont" required></div>
+      <div><label for="f-email">Votre email</label><input type="email" id="f-email" name="email" autocomplete="email" placeholder="jean@entreprise.com" required></div>
+      <div><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="Votre message…" required></textarea></div>
+      <button type="submit" class="btn btn-plein">Envoyer</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Mathis Tallec</span>
+  <span>Account Executive · Nodale · MSc Rocket School</span>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById('nav-links').classList.toggle('open'); }
+  function closeMenu() { document.getElementById('nav-links').classList.remove('open'); }
+</script>
+</body>
+</html>
